@@ -1,6 +1,6 @@
 /* Daynest — Offline-First App Shell Service Worker */
 
-const CACHE_NAME = 'daynest-dp2-v4';
+const CACHE_NAME = 'daynest-dp2-v5';
 const SHELL_ASSETS = [
   './',
   './index.html',

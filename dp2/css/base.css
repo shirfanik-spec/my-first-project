@@ -13,7 +13,6 @@ html, body {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.45;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -70,12 +69,13 @@ select:focus-visible {
 
 @media (min-width: 520px) {
   body {
-    padding: 16px 0;
+    padding: 16px 0 0;
   }
   .app-shell {
-    min-height: calc(100dvh - 32px);
-    border-radius: 30px;
+    min-height: calc(100dvh - 16px);
+    border-radius: 30px 30px 0 0;
     border: var(--border-w) solid var(--border);
+    border-bottom: none;
     box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
   }
 }
@@ -95,7 +95,7 @@ select:focus-visible {
   position: relative;
   z-index: 1;
   flex: 1;
-  padding: 10px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 16px calc(108px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;
