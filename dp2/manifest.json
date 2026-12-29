@@ -1,0 +1,30 @@
+{
+  "name": "Daynest — Cozy Daily Planner",
+  "short_name": "Daynest",
+  "description": "Mobile-first cozy daily time management planner with themes, animated cat mascot, focus timer, and optional Gemini AI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF5D8",
+  "theme_color": "#FDF5D8",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

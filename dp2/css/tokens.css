@@ -1,0 +1,342 @@
+/* Daynest — Design Tokens & 6 Curated Themes */
+
+:root {
+  /* Typography */
+  --font-sans: 'Nunito', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-display);
+  --font-body: var(--font-sans);
+
+  /* Radii & Spacing */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Borders & tactile depth */
+  --border-w: 1.5px;
+  --blur-card: none;
+  --grain-opacity: 0.028;
+
+  /* Category Palette (warm cozy defaults) */
+  --cat-deep-bg: #FADCCB;
+  --cat-deep-ink: #8E3F19;
+  --cat-study-bg: #D9E6EE;
+  --cat-study-ink: #274C63;
+  --cat-creative-bg: #F6DFEA;
+  --cat-creative-ink: #723656;
+  --cat-personal-bg: #E5E7C9;
+  --cat-personal-ink: #4A4D1F;
+  --cat-rest-bg: #ECE4D5;
+  --cat-rest-ink: #574A38;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Heading font toggles */
+:root[data-font="sans"] {
+  --font-heading: var(--font-display);
+}
+:root[data-font="serif"] {
+  --font-heading: var(--font-serif);
+}
+
+/* 1. Cozy Daynest (Default warm hand-drawn theme) */
+:root,
+:root[data-theme="daynest"] {
+  --bg: #FDF5D8;
+  --bg-desk: #F1E3BD;
+  --bg-pattern: radial-gradient(circle at 20% 0%, #FFF9E6 0%, #FDF5D8 55%, #F8EBC7 100%);
+  --surface: #FFFDF5;
+  --surface-alt: #F7D5B0;
+  --surface-soft: #FAE9C9;
+  --surface-sage: #ECE8C9;
+  --accent: #E68A4C;
+  --accent-hover: #D27537;
+  --accent-soft: #FBE0CB;
+  --accent-ink: #FFFDF7;
+  --sage: #C8C38E;
+  --sage-deep: #6D6839;
+  --ink: #3D2B1F;
+  --ink-soft: #644A39;
+  --ink-muted: #8C705D;
+  --border: #3D2B1F;
+  --border-soft: rgba(61, 43, 31, 0.22);
+  --shadow: 0 2.5px 0 #3D2B1F;
+  --shadow-sm: 0 1.5px 0 #3D2B1F;
+  --shadow-card: 0 3px 0 rgba(61, 43, 31, 0.92);
+  --nav-bg: #FFFDF5;
+  --backdrop: rgba(61, 43, 31, 0.42);
+  --cat-paw: #5B3D28;
+  --hill-1: #F0D6A8;
+  --hill-2: #DFD9A3;
+  --cat-fur: #FCE8CA;
+  --cat-stripe: #E8B185;
+  --cat-cheek: #F2A78D;
+  --cat-ear-in: #F4BDA3;
+  --success: #6A8B50;
+  --danger: #B8493A;
+  --danger-bg: #FBE2DD;
+  --is-dark: 0;
+}
+
+/* 2. Warm Charcoal (Sleek dark mode with muted sage & warm amber) */
+:root[data-theme="charcoal"] {
+  --bg: #1D1C1A;
+  --bg-desk: #141312;
+  --bg-pattern: radial-gradient(circle at 50% 0%, #272522 0%, #1D1C1A 65%);
+  --surface: #272522;
+  --surface-alt: #34302B;
+  --surface-soft: #2E2B27;
+  --surface-sage: #2C3128;
+  --accent: #E2A856;
+  --accent-hover: #EAA94A;
+  --accent-soft: rgba(226, 168, 86, 0.18);
+  --accent-ink: #1C1814;
+  --sage: #9EB18E;
+  --sage-deep: #B9CAA9;
+  --ink: #F2EBE0;
+  --ink-soft: #CFC5B7;
+  --ink-muted: #988E82;
+  --border: #4F4942;
+  --border-soft: rgba(242, 235, 224, 0.12);
+  --shadow: 0 2.5px 0 #12110F;
+  --shadow-sm: 0 1.5px 0 #12110F;
+  --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.28);
+  --nav-bg: #23211E;
+  --backdrop: rgba(10, 9, 8, 0.65);
+  --cat-paw: #E2A856;
+  --hill-1: #302C26;
+  --hill-2: #2A3227;
+  --cat-fur: #EBD8BE;
+  --cat-stripe: #C49363;
+  --cat-cheek: #D98E75;
+  --cat-ear-in: #D8A086;
+  --cat-deep-bg: rgba(226, 168, 86, 0.2);
+  --cat-deep-ink: #F0C684;
+  --cat-study-bg: rgba(128, 173, 194, 0.2);
+  --cat-study-ink: #A8D2E5;
+  --cat-creative-bg: rgba(219, 152, 162, 0.2);
+  --cat-creative-ink: #EBB3BC;
+  --cat-personal-bg: rgba(158, 177, 142, 0.22);
+  --cat-personal-ink: #BDD0AC;
+  --cat-rest-bg: rgba(196, 186, 168, 0.18);
+  --cat-rest-ink: #D8CFC0;
+  --success: #94B87C;
+  --danger: #E07B6A;
+  --danger-bg: rgba(224, 123, 106, 0.18);
+  --grain-opacity: 0.015;
+  --is-dark: 1;
+}
+
+/* 3. Wabi-Sabi Paper (Warm linen, earthy clay & olive) */
+:root[data-theme="wabi"] {
+  --bg: #F5F2EB;
+  --bg-desk: #E7E1D5;
+  --bg-pattern: linear-gradient(180deg, #F8F5EF 0%, #F2EEE5 100%);
+  --surface: #FCFBF7;
+  --surface-alt: #E9DFD0;
+  --surface-soft: #EFE9DD;
+  --surface-sage: #E3E6D8;
+  --accent: #B87A5B;
+  --accent-hover: #A3674A;
+  --accent-soft: #ECD9CE;
+  --accent-ink: #FCFBF7;
+  --sage: #8B9369;
+  --sage-deep: #58603E;
+  --ink: #342B24;
+  --ink-soft: #5B5046;
+  --ink-muted: #84786D;
+  --border: #4A3E35;
+  --border-soft: rgba(52, 43, 36, 0.18);
+  --shadow: 0 2px 0 rgba(52, 43, 36, 0.72);
+  --shadow-sm: 0 1px 0 rgba(52, 43, 36, 0.6);
+  --shadow-card: 0 2px 0 rgba(52, 43, 36, 0.62);
+  --nav-bg: #FAF8F2;
+  --backdrop: rgba(45, 37, 30, 0.42);
+  --cat-paw: #6E5644;
+  --hill-1: #E5D9C7;
+  --hill-2: #D8DEC8;
+  --cat-fur: #F2E9DB;
+  --cat-stripe: #C59D82;
+  --cat-cheek: #DBA390;
+  --cat-ear-in: #E0B6A2;
+  --cat-deep-bg: #EEDBD1;
+  --cat-deep-ink: #6D3D27;
+  --cat-study-bg: #DCE2E3;
+  --cat-study-ink: #364B52;
+  --cat-creative-bg: #EAE0DC;
+  --cat-creative-ink: #66453C;
+  --cat-personal-bg: #E0E5D3;
+  --cat-personal-ink: #475031;
+  --cat-rest-bg: #E8E3D9;
+  --cat-rest-ink: #574F44;
+  --grain-opacity: 0.04;
+  --is-dark: 0;
+}
+
+/* 4. Midnight Glass (Deep navy gradient, frosted glass cards, soft cyan glow) */
+:root[data-theme="midnight"] {
+  --bg: #0D1729;
+  --bg-desk: #080F1D;
+  --bg-pattern: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 85%, rgba(45, 212, 191, 0.16) 0%, transparent 46%),
+                linear-gradient(165deg, #0B1324 0%, #11213A 55%, #0C1A2E 100%);
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-alt: rgba(100, 210, 223, 0.12);
+  --surface-soft: rgba(255, 255, 255, 0.06);
+  --surface-sage: rgba(94, 234, 212, 0.1);
+  --accent: #56CFE1;
+  --accent-hover: #74DCEB;
+  --accent-soft: rgba(86, 207, 225, 0.18);
+  --accent-ink: #071923;
+  --sage: #6AD2C5;
+  --sage-deep: #94E4DA;
+  --ink: #EDF7FF;
+  --ink-soft: #BBD0E4;
+  --ink-muted: #82A0BA;
+  --border: rgba(165, 218, 242, 0.28);
+  --border-soft: rgba(165, 218, 242, 0.14);
+  --shadow: 0 4px 16px rgba(6, 16, 32, 0.42);
+  --shadow-sm: 0 2px 10px rgba(6, 16, 32, 0.35);
+  --shadow-card: 0 8px 24px rgba(4, 12, 26, 0.36);
+  --blur-card: blur(14px);
+  --nav-bg: #0E1A2E;
+  --backdrop: rgba(4, 10, 22, 0.68);
+  --cat-paw: #74DCEB;
+  --hill-1: rgba(56, 189, 248, 0.16);
+  --hill-2: rgba(94, 234, 212, 0.14);
+  --cat-fur: #E3EEF7;
+  --cat-stripe: #7CB9D4;
+  --cat-cheek: #78C8DF;
+  --cat-ear-in: #90CBE0;
+  --cat-deep-bg: rgba(86, 207, 225, 0.2);
+  --cat-deep-ink: #92E8F5;
+  --cat-study-bg: rgba(96, 165, 250, 0.2);
+  --cat-study-ink: #B3D4FC;
+  --cat-creative-bg: rgba(45, 212, 191, 0.18);
+  --cat-creative-ink: #8EEAD9;
+  --cat-personal-bg: rgba(134, 239, 172, 0.16);
+  --cat-personal-ink: #A7F3C2;
+  --cat-rest-bg: rgba(203, 213, 225, 0.16);
+  --cat-rest-ink: #D8E2EE;
+  --success: #6EE7B7;
+  --danger: #F88B8B;
+  --danger-bg: rgba(248, 139, 139, 0.16);
+  --grain-opacity: 0;
+  --is-dark: 1;
+}
+
+/* 5. Forest Calm (Deep muted emerald dark mode with soft mint) */
+:root[data-theme="forest"] {
+  --bg: #13221C;
+  --bg-desk: #0C1813;
+  --bg-pattern: radial-gradient(circle at 20% 0%, #1D352B 0%, #13221C 62%);
+  --surface: #1A2E26;
+  --surface-alt: #243D33;
+  --surface-soft: #1F352C;
+  --surface-sage: #243A2F;
+  --accent: #82CFAF;
+  --accent-hover: #9ADBC0;
+  --accent-soft: rgba(130, 207, 175, 0.18);
+  --accent-ink: #0E221A;
+  --sage: #8CC4A8;
+  --sage-deep: #B5DFC9;
+  --ink: #E8F3ED;
+  --ink-soft: #B9D0C4;
+  --ink-muted: #7FA090;
+  --border: #395749;
+  --border-soft: rgba(181, 223, 201, 0.16);
+  --shadow: 0 2.5px 0 #0B1611;
+  --shadow-sm: 0 1.5px 0 #0B1611;
+  --shadow-card: 0 4px 14px rgba(6, 14, 10, 0.34);
+  --nav-bg: #182B23;
+  --backdrop: rgba(6, 14, 11, 0.66);
+  --cat-paw: #82CFAF;
+  --hill-1: #233E32;
+  --hill-2: #2B4A3C;
+  --cat-fur: #E3EFE7;
+  --cat-stripe: #8BB8A1;
+  --cat-cheek: #D6A79E;
+  --cat-ear-in: #C9B2A9;
+  --cat-deep-bg: rgba(130, 207, 175, 0.2);
+  --cat-deep-ink: #A7E3C9;
+  --cat-study-bg: rgba(125, 191, 204, 0.2);
+  --cat-study-ink: #A8DBE6;
+  --cat-creative-bg: rgba(212, 186, 130, 0.18);
+  --cat-creative-ink: #E7D0A0;
+  --cat-personal-bg: rgba(154, 210, 148, 0.18);
+  --cat-personal-ink: #BBE2B7;
+  --cat-rest-bg: rgba(176, 196, 186, 0.15);
+  --cat-rest-ink: #C9DDD3;
+  --success: #82CFAF;
+  --danger: #E0877D;
+  --danger-bg: rgba(224, 135, 125, 0.16);
+  --grain-opacity: 0.015;
+  --is-dark: 1;
+}
+
+/* 6. Swiss Monochrome (Crisp black & white with sharp thin borders) */
+:root[data-theme="swiss"] {
+  --bg: #FFFFFF;
+  --bg-desk: #F1F1F1;
+  --bg-pattern: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F4F4;
+  --surface-soft: #F7F7F7;
+  --surface-sage: #EFEFEF;
+  --accent: #111111;
+  --accent-hover: #2E2E2E;
+  --accent-soft: #EAEAEA;
+  --accent-ink: #FFFFFF;
+  --sage: #D4D4D4;
+  --sage-deep: #333333;
+  --ink: #0E0E0E;
+  --ink-soft: #3D3D3D;
+  --ink-muted: #6E6E6E;
+  --border: #111111;
+  --border-soft: rgba(17, 17, 17, 0.18);
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-card: none;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --nav-bg: #FFFFFF;
+  --backdrop: rgba(0, 0, 0, 0.45);
+  --cat-paw: #111111;
+  --hill-1: #EAEAEA;
+  --hill-2: #D9D9D9;
+  --cat-fur: #FFFFFF;
+  --cat-stripe: #B5B5B5;
+  --cat-cheek: #CCCCCC;
+  --cat-ear-in: #E0E0E0;
+  --cat-deep-bg: #111111;
+  --cat-deep-ink: #FFFFFF;
+  --cat-study-bg: #EBEBEB;
+  --cat-study-ink: #111111;
+  --cat-creative-bg: #DCDCDC;
+  --cat-creative-ink: #111111;
+  --cat-personal-bg: #F3F3F3;
+  --cat-personal-ink: #111111;
+  --cat-rest-bg: #FFFFFF;
+  --cat-rest-ink: #333333;
+  --success: #111111;
+  --danger: #111111;
+  --danger-bg: #ECECEC;
+  --grain-opacity: 0;
+  --is-dark: 0;
+}

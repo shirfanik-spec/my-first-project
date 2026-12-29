@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daynest" data-font="sans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Daynest — a cozy, mobile-first daily planner, time blocking schedule, focus timer, animated cat companion, and optional Gemini AI assistant." />
+  <meta name="theme-color" content="#FDF5D8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Daynest — Cozy Daily Planner</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Optional rounded & editorial Google Fonts with graceful offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/views.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <!-- Optional Welcome Splash Overlay -->
+  <div id="splashOverlay" class="splash-overlay is-hidden" aria-hidden="true">
+    <div class="splash-brand">
+      <img src="./icons/icon-192.png" alt="Daynest sleeping cat icon" class="splash-icon" />
+      <h2 class="splash-title">Daynest</h2>
+      <p class="splash-sub">A calm little nest for your priorities, time blocks, and cozy focus sprints.</p>
+    </div>
+    <div class="splash-stack">
+      <div class="splash-step">
+        <span class="splash-step-num">1</span>
+        <div>
+          <strong>Ideas</strong>
+          <span>Capture messy plans or let Kitty help sort them.</span>
+        </div>
+      </div>
+      <div class="splash-step">
+        <span class="splash-step-num">2</span>
+        <div>
+          <strong>Plan</strong>
+          <span>Pick your Rule of 3 and block gentle windows.</span>
+        </div>
+      </div>
+      <div class="splash-step">
+        <span class="splash-step-num">3</span>
+        <div>
+          <strong>Execution</strong>
+          <span>Focus softly, earn paw stamps, and wrap your day.</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="splashStartBtn" class="btn splash-start">Start</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <img src="./icons/icon-192.png" alt="" class="brand-thumb" />
+        <span class="brand-name">Daynest</span>
+      </div>
+      <div class="topbar-actions">
+        <span id="streakBadge" class="badge-pill streak-badge" title="Daily streak">🔥 0d</span>
+        <button type="button" id="soundToggleBtn" class="icon-btn" aria-label="Toggle sound" title="Sound On/Off"></button>
+        <button type="button" id="themeBtn" class="icon-btn" aria-label="Open Theme Studio" title="Theme Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.1 0 3.7-1.6 3.7-3.7C21 6.3 17 3 12 3Z"/>
+            <circle cx="7.5" cy="10.5" r="1.1" fill="currentColor"/>
+            <circle cx="10.5" cy="7.5" r="1.1" fill="currentColor"/>
+            <circle cx="14.5" cy="7.5" r="1.1" fill="currentColor"/>
+          </svg>
+        </button>
+        <button type="button" id="settingsBtn" class="icon-btn" aria-label="Open Settings" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- ==================== TODAY VIEW ==================== -->
+      <section id="viewToday" class="view-panel is-active" aria-label="Today's Planner">
+        <div class="today-greeting">
+          <div>
+            <h1 id="todayTitle" class="today-title">Today</h1>
+            <p id="todaySubtitle" class="today-sub"></p>
+          </div>
+          <button type="button" id="openMagicBtn" class="btn btn-sm magic-trigger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/></svg>
+            Magic Fill
+          </button>
+        </div>
+
+        <!-- Gentle Starter Plan Banner -->
+        <div id="starterBanner" class="starter-banner is-hidden">
+          <span>Starter plan loaded so you can explore right away.</span>
+          <div class="starter-actions">
+            <button type="button" id="dismissStarterBtn" class="btn btn-sm btn-ghost">Keep</button>
+            <button type="button" id="clearStarterBtn" class="btn btn-sm btn-soft">Clear</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Date Strip -->
+        <div id="dateStrip" class="date-strip" role="tablist" aria-label="Choose date"></div>
+
+        <!-- Daily Progress Bar -->
+        <div class="card progress-card">
+          <div class="progress-track" aria-label="Daily completion progress">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <span id="progressLabel" class="progress-label">0% done</span>
+        </div>
+
+        <!-- Rule of 3 (Top Priorities) -->
+        <div class="card card-warm">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="var(--border)" stroke-width="1.6"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>
+              Rule of 3
+            </h2>
+            <span id="priorityCount" class="section-meta">0/3</span>
+          </div>
+          <ul id="priorityList" class="priority-list"></ul>
+          <form id="priorityForm" class="inline-add">
+            <input id="priorityInput" type="text" class="field-input" maxlength="80" placeholder="Add a top priority (max 3)..." />
+            <button type="submit" class="btn btn-primary btn-sm" id="priorityAddBtn">Add</button>
+          </form>
+        </div>
+
+        <!-- To Do Checklist -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">To Do Checklist</h2>
+            <span id="todoCount" class="section-meta">0/0</span>
+          </div>
+          <ul id="todoList" class="task-list"></ul>
+          <form id="todoForm">
+            <div class="inline-add">
+              <input id="todoInput" type="text" class="field-input" maxlength="100" placeholder="Add a gentle task..." />
+              <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </div>
+            <div class="add-options">
+              <select id="todoCatSelect" class="field-select" aria-label="Task category">
+                <option value="personal">Personal</option>
+                <option value="deep">Deep Work</option>
+                <option value="study">Study</option>
+                <option value="creative">Creative</option>
+                <option value="rest">Rest</option>
+              </select>
+              <span style="font-size:11.5px;color:var(--ink-muted);">Tap ✨ on any task to split into steps</span>
+            </div>
+          </form>
+          <div class="todo-footer">
+            <button type="button" id="moveTomorrowBtn" class="btn btn-sm btn-soft">Move unfinished to tomorrow →</button>
+          </div>
+        </div>
+
+        <!-- Time Blocking Schedule -->
+        <div class="card">
+          <div class="section-head">
+            <h2 class="section-title">Time Blocks</h2>
+            <button type="button" id="openBlockModalBtn" class="btn btn-sm btn-soft">+ Block</button>
+          </div>
+          <div id="timelineList" class="timeline-list"></div>
+        </div>
+
+        <!-- End of Day Note -->
+        <div class="card card-soft">
+          <div class="section-head" style="margin-bottom:4px;">
+            <label for="dayNoteInput" class="section-title">End of Day Note</label>
+          </div>
+          <input id="dayNoteInput" type="text" class="note-input" maxlength="180" placeholder="One calm line about how today felt..." />
+        </div>
+
+        <!-- End Day & Evaluate Button -->
+        <button type="button" id="endDayBtn" class="btn wrap-cta">End Day &amp; Evaluate</button>
+
+        <!-- Hand-Drawn Animated Cat Mascot Footer -->
+        <div id="mascotFooterCard" class="mascot-footer" role="button" tabindex="0" aria-label="Tap Kitty to meow and open chat">
+          <div id="mascotBubble" class="mascot-bubble">Tap me to meow &amp; ask Kitty anything!</div>
+          <div id="mascotFooterSlot" class="mascot-stage"></div>
+        </div>
+      </section>
+
+      <!-- ==================== CALENDAR VIEW ==================== -->
+      <section id="viewCalendar" class="view-panel" aria-label="Calendar">
+        <div class="card cal-header-card">
+          <div class="cal-top">
+            <h2 id="calTitle" class="cal-month-title">Month</h2>
+            <div class="cal-nav">
+              <button type="button" id="calPrevBtn" class="icon-btn" aria-label="Previous period">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button type="button" id="calTodayBtn" class="btn btn-sm">Today</button>
+              <button type="button" id="calNextBtn" class="icon-btn" aria-label="Next period">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="segmented" role="group" aria-label="Calendar view mode">
+            <button type="button" id="calWeekBtn" class="seg-btn">Week</button>
+            <button type="button" id="calMonthBtn" class="seg-btn is-active">Month</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calGrid" class="cal-grid"></div>
+          <p class="empty-hint" style="padding:10px 0 0;font-size:11.5px;">Paw prints mark every day with completed tasks.</p>
+        </div>
+
+        <div class="card cal-agenda-card">
+          <div class="cal-agenda-head">
+            <div id="calAgendaIllustration"></div>
+            <div style="flex:1;min-width:0;">
+              <h3 id="calAgendaTitle" style="font-size:18px;">Selected Day</h3>
+              <p id="calAgendaMeta" class="today-sub"></p>
+            </div>
+            <button type="button" id="calOpenTodayBtn" class="btn btn-sm btn-primary">Plan Day</button>
+          </div>
+          <ul id="calAgendaList" class="cal-bullet-list"></ul>
+        </div>
+      </section>
+
+      <!-- ==================== FOCUS TIMER VIEW ==================== -->
+      <section id="viewFocus" class="view-panel" aria-label="Focus Timer">
+        <div class="card timer-card">
+          <div class="preset-row">
+            <button type="button" class="preset-pill is-active" data-preset="pomodoro">25/5 Pomodoro</button>
+            <button type="button" class="preset-pill" data-preset="deep">50/10 Deep Work</button>
+            <button type="button" class="preset-pill" data-preset="quick">15/3 Quick</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-svg" viewBox="0 0 216 216">
+              <circle class="timer-track" cx="108" cy="108" r="94" />
+              <circle id="timerProgress" class="timer-progress" cx="108" cy="108" r="94" />
+            </svg>
+            <div class="timer-ring-inner">
+              <span id="timerPhase" class="timer-phase">Focus Time</span>
+              <span id="timerDigits" class="timer-digits">25:00</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" id="timerResetBtn" class="btn btn-soft">Reset</button>
+            <button type="button" id="timerPlayBtn" class="btn btn-primary" style="min-width:126px;">Start Focus</button>
+            <button type="button" id="timerSkipBtn" class="btn btn-soft">Skip</button>
+          </div>
+
+          <div class="timer-stats">
+            <div class="stat-tile">
+              <strong id="timerFocusTotal">0m</strong>
+              <span>Focus minutes today</span>
+            </div>
+            <div class="stat-tile">
+              <strong id="timerSessions">0</strong>
+              <span>Sessions this visit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ambient-card">
+          <div class="section-head" style="margin-bottom:0;">
+            <h2 class="section-title">Cozy Ambient Sound</h2>
+            <span class="section-meta">Offline synth</span>
+          </div>
+          <div class="preset-row" style="justify-content:flex-start;">
+            <button type="button" class="preset-pill is-active" data-ambient="off">Off</button>
+            <button type="button" class="preset-pill" data-ambient="purr">Soft Cat Purr</button>
+            <button type="button" class="preset-pill" data-ambient="rain">Light Rain</button>
+          </div>
+        </div>
+
+        <div class="card card-soft focus-mascot-strip">
+          <div id="focusMascotSlot" class="focus-mascot-slot"></div>
+          <p id="focusMascotHint" style="margin:0;font-size:13px;color:var(--ink-soft);font-weight:700;">Press Start Focus and Kitty will pop on study glasses!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation + Ask Kitty Trigger -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button type="button" class="nav-btn is-active" data-tab="today">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Today
+      </button>
+      <button type="button" class="nav-btn" data-tab="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Calendar
+      </button>
+      <button type="button" class="nav-btn" data-tab="focus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        Focus
+      </button>
+      <button type="button" id="askKittyBtn" class="nav-btn nav-btn-kitty" aria-label="Ask Kitty AI">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 3.5l2.8 3.2h5.4l2.8-3.2c1 .5 1.8 2.8 1.5 5.8-.3 4.8-3.1 8.2-7 8.2s-6.7-3.4-7-8.2c-.3-3 .5-5.3 1.5-5.8z"/><circle cx="9.2" cy="11.2" r="1.2" fill="var(--surface)"/><circle cx="14.8" cy="11.2" r="1.2" fill="var(--surface)"/></svg>
+        Ask Kitty
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== THEME STUDIO DRAWER ==================== -->
+  <div id="themeDrawer" class="overlay-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Theme Studio">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">Theme Studio</h2>
+        <button type="button" class="icon-btn" data-close="themeDrawer" aria-label="Close Theme Studio">✕</button>
+      </div>
+      <div id="themeGrid" class="theme-grid"></div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <span class="field-label" style="margin:0;">Custom Accent Colour</span>
+          <button type="button" id="resetAccentBtn" class="btn btn-sm btn-ghost">Reset</button>
+        </div>
+        <div class="accent-row">
+          <input id="accentPicker" type="color" class="accent-picker" value="#E68A4C" aria-label="Custom accent colour" />
+          <div id="accentSwatches" class="accent-row"></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <span class="field-label" style="margin:0;">Heading Font</span>
+        <div class="segmented" style="width:100%;">
+          <button type="button" id="fontSansBtn" class="seg-btn is-active" style="flex:1;">Friendly Sans</button>
+          <button type="button" id="fontSerifBtn" class="seg-btn" style="flex:1;font-family:var(--font-serif);">Editorial Serif</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS DRAWER ==================== -->
+  <div id="settingsDrawer" class="overlay-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">Settings</h2>
+        <button type="button" class="icon-btn" data-close="settingsDrawer" aria-label="Close Settings">✕</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-row">
+          <div>
+            <strong style="font-size:13.5px;">Sound Effects</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted);">Meow, pencil scratch &amp; chime</div>
+          </div>
+          <button type="button" id="settingSoundToggle" class="toggle-switch is-on" role="switch" aria-checked="true" aria-label="Sound effects"></button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <strong style="font-size:13.5px;">Show Welcome Splash on Launch</strong>
+            <div style="font-size:11.5px;color:var(--ink-muted);">Ideas → Plan → Execution intro cards</div>
+          </div>
+          <button type="button" id="settingSplashToggle" class="toggle-switch" role="switch" aria-checked="false" aria-label="Show splash on launch"></button>
+        </div>
+        <button type="button" id="replaySplashBtn" class="btn btn-sm btn-soft" style="align-self:flex-start;">Preview Welcome Splash</button>
+      </div>
+
+      <div class="settings-group">
+        <strong style="font-family:var(--font-heading);font-size:14px;">Gemini AI Settings (Optional)</strong>
+        <p style="margin:0;font-size:12px;color:var(--ink-muted);">Stored only on this device. Without a key, Daynest works 100% offline with cozy built-in tips.</p>
+        <div>
+          <label for="geminiKeyInput" class="field-label">Gemini API Key</label>
+          <input id="geminiKeyInput" type="password" class="field-input" placeholder="Paste your key (AIza...)" autocomplete="off" />
+        </div>
+        <div>
+          <label for="geminiModelInput" class="field-label">Model Name</label>
+          <input id="geminiModelInput" type="text" class="field-input" value="gemini-helium" placeholder="gemini-helium" />
+          <p style="margin:4px 0 0;font-size:11px;color:var(--ink-muted);">Suggested: <code>gemini-helium</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-3.1-flash-lite</code></p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="saveAiBtn" class="btn btn-sm btn-primary">Save AI Settings</button>
+          <button type="button" id="testAiBtn" class="btn btn-sm btn-soft">Test Connection</button>
+          <button type="button" id="clearKeyBtn" class="btn btn-sm btn-ghost">Remove Key</button>
+        </div>
+        <div id="aiStatusBanner" class="status-banner" hidden></div>
+      </div>
+
+      <div class="settings-group">
+        <strong style="font-family:var(--font-heading);font-size:14px;">Backup &amp; Transfer</strong>
+        <p style="margin:0;font-size:12px;color:var(--ink-muted);">Move tasks, streaks, themes, and Day Wrap archive between devices. (API key is excluded from exports.)</p>
+        <div class="two-col">
+          <button type="button" id="exportJsonBtn" class="btn btn-sm btn-soft">Export JSON</button>
+          <button type="button" id="importJsonBtn" class="btn btn-sm btn-soft">Import JSON</button>
+        </div>
+        <input id="importFileInput" type="file" accept=".json,application/json" hidden />
+      </div>
+
+      <div class="settings-group">
+        <button type="button" id="openArchiveBtn" class="btn btn-sm btn-soft">View Past Day Wrap Cards</button>
+        <button type="button" id="wipeDayBtn" class="btn btn-sm btn-danger">Clear Selected Day’s Items</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== KITTY AI CHAT DRAWER ==================== -->
+  <div id="kittyDrawer" class="overlay-backdrop" aria-hidden="true">
+    <div class="sheet chat-sheet" role="dialog" aria-modal="true" aria-label="Kitty AI Chat">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">🐾 Kitty Chat</h2>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="chatMagicShortcutBtn" class="btn btn-sm btn-soft">Magic Fill</button>
+          <button type="button" class="icon-btn" data-close="kittyDrawer" aria-label="Close Kitty Chat">✕</button>
+        </div>
+      </div>
+      <div id="kittyOfflineBanner" class="offline-note">
+        <span>Cozy offline mode — built-in tips ready.</span>
+        <button type="button" id="openAiSettingsLink" class="btn btn-sm btn-soft">Add Key</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <div class="chip-row">
+        <button type="button" class="prompt-chip" data-chip="Plan my day">Plan my day</button>
+        <button type="button" class="prompt-chip" data-chip="Break down a task">Break down a task</button>
+        <button type="button" class="prompt-chip" data-chip="I'm feeling lazy">I’m feeling lazy</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" class="field-input" placeholder="Ask Kitty anything..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary btn-sm" id="chatSendBtn">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAGIC FILL MODAL ==================== -->
+  <div id="magicDrawer" class="overlay-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Magic Fill Smart Day Planner">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">✨ Magic Fill Planner</h2>
+        <button type="button" class="icon-btn" data-close="magicDrawer" aria-label="Close Magic Fill">✕</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--ink-soft);">Type your messy plans below. We’ll organize up to 3 Top Priorities and a calm time-block schedule to preview before applying.</p>
+      <textarea id="magicTextarea" class="field-textarea" placeholder="e.g. finish slides before lunch, read chapter 4, evening walk, sketch UI ideas, drink more water..."></textarea>
+      <button type="button" id="magicGenerateBtn" class="btn btn-primary">Preview Schedule</button>
+      <div id="magicPreviewWrap" hidden style="display:flex;flex-direction:column;gap:10px;">
+        <div id="magicPreviewBanner" class="status-banner"></div>
+        <div>
+          <span class="field-label">Suggested Top 3 Priorities</span>
+          <ul id="magicPreviewPriorities" class="magic-preview-list"></ul>
+        </div>
+        <div>
+          <span class="field-label">Suggested Time Blocks</span>
+          <ul id="magicPreviewBlocks" class="magic-preview-list"></ul>
+        </div>
+        <div class="two-col">
+          <button type="button" id="magicCancelBtn" class="btn btn-soft">Edit Text</button>
+          <button type="button" id="magicApplyBtn" class="btn btn-primary">Apply to Day</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD TIME BLOCK MODAL ==================== -->
+  <div id="blockDrawer" class="overlay-backdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Add Time Block">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">Add Time Block</h2>
+        <button type="button" class="icon-btn" data-close="blockDrawer" aria-label="Close">✕</button>
+      </div>
+      <form id="blockForm" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label for="blockTitleInput" class="field-label">Block Title</label>
+          <input id="blockTitleInput" type="text" class="field-input" required maxlength="60" placeholder="Deep coding, Reading, Walk..." />
+        </div>
+        <div class="two-col">
+          <div>
+            <label for="blockStartInput" class="field-label">Start Time</label>
+            <input id="blockStartInput" type="time" class="field-input" required value="09:00" />
+          </div>
+          <div>
+            <label for="blockEndInput" class="field-label">End Time</label>
+            <input id="blockEndInput" type="time" class="field-input" required value="10:00" />
+          </div>
+        </div>
+        <div>
+          <label for="blockCatSelect" class="field-label">Category Tag</label>
+          <select id="blockCatSelect" class="field-select">
+            <option value="deep">Deep Work</option>
+            <option value="study">Study</option>
+            <option value="creative">Creative</option>
+            <option value="personal">Personal</option>
+            <option value="rest">Rest</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Block</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ANIMATED DAY WRAP CARD ==================== -->
+  <div id="dayWrapOverlay" class="daywrap-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daily Evaluation Card">
+    <div class="daywrap-card">
+      <div class="dw-head dw-stagger">
+        <div>
+          <h2 style="font-size:21px;">Day Wrap</h2>
+          <p id="dwDate" class="today-sub"></p>
+        </div>
+        <button type="button" id="dwCloseBtn" class="icon-btn" aria-label="Close Day Wrap">✕</button>
+      </div>
+
+      <div class="dw-score-row dw-stagger">
+        <div class="dw-ring-wrap">
+          <svg viewBox="0 0 96 96">
+            <circle class="dw-ring-track" cx="48" cy="48" r="39" />
+            <circle id="dwRingFill" class="dw-ring-fill" cx="48" cy="48" r="39" />
+          </svg>
+          <span id="dwScoreText" class="dw-score-num">0%</span>
+        </div>
+        <div>
+          <span id="dwBadge" class="dw-badge">Steady Progress</span>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--ink-soft);">Every calm step counts.</p>
+        </div>
+      </div>
+
+      <div class="dw-stats dw-stagger">
+        <div class="stat-tile"><strong id="dwPriorities">0/0</strong><span>Top 3 hit</span></div>
+        <div class="stat-tile"><strong id="dwBlocks">0/0</strong><span>Blocks done</span></div>
+        <div class="stat-tile"><strong id="dwFocus">0m</strong><span>Focus minutes</span></div>
+        <div class="stat-tile"><strong id="dwCategory" style="font-size:16px;">Personal</strong><span>Top category</span></div>
+      </div>
+
+      <blockquote id="dwQuote" class="dw-quote dw-stagger"></blockquote>
+
+      <div id="dwInsight" class="dw-insight dw-stagger" hidden></div>
+
+      <div id="dwStamp" class="dw-stamp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/>
+          <circle cx="6.2" cy="10.2" r="2.2"/>
+          <circle cx="10" cy="6.8" r="2.2"/>
+          <circle cx="14.5" cy="6.8" r="2.2"/>
+          <circle cx="18" cy="10.4" r="2.2"/>
+        </svg>
+        Approved
+      </div>
+
+      <div class="dw-actions">
+        <button type="button" id="dwAiBtn" class="btn btn-sm btn-soft">Get AI Insight</button>
+        <button type="button" id="dwDownloadBtn" class="btn btn-sm btn-primary">Download Image</button>
+      </div>
+
+      <div style="border-top:1px dashed var(--border-soft);padding-top:10px;">
+        <span class="field-label">Past Cards Archive</span>
+        <div id="dwArchive" class="archive-strip"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" id="toastAction" class="toast-action" hidden></button>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
