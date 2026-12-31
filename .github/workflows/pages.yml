@@ -1,0 +1,86 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies and build notepad
+        working-directory: notepad
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Assemble Pages site
+        run: |
+          rm -rf _site
+          mkdir -p _site/notepad
+          touch _site/.nojekyll
+          cp -r dp2 _site/dp2
+          cp -r notepad/dist/. _site/notepad/
+          if [ -f README.md ]; then cp README.md _site/README.md; fi
+          cat <<'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <title>my-first-project</title>
+              <style>
+                body { font-family: system-ui, -apple-system, sans-serif; max-width: 560px; margin: 4rem auto; padding: 0 1.5rem; color: #2e271e; background: #f6f1e7; }
+                h1 { font-weight: 500; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+                p { color: #6e6252; margin-top: 0; }
+                ul { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 0.75rem; }
+                a { display: block; padding: 1rem 1.25rem; border-radius: 12px; border: 1px solid #ddd3bf; background: #fbf8f1; color: #2e271e; text-decoration: none; font-weight: 500; }
+                a:hover { border-color: #825236; }
+                small { display: block; font-weight: 400; color: #6e6252; margin-top: 0.25rem; }
+              </style>
+            </head>
+            <body>
+              <h1>Projects</h1>
+              <p>Ithaanu ente first GitHub project!</p>
+              <ul>
+                <li><a href="./notepad/">Stillpage <small>Minimal Notepad, Calendar &amp; Daily Diary PWA</small></a></li>
+                <li><a href="./dp2/">Daynest <small>Cozy Daily Planner PWA</small></a></li>
+              </ul>
+            </body>
+          </html>
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
