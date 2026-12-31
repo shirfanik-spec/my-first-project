@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Stillpage — A calm, distraction-free personal notepad, calendar, and daily diary with offline support." />
+    <meta name="theme-color" content="#F8F8F7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Stillpage" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>Stillpage — Minimal Notepad</title>
+    <script>
+      // Apply saved theme immediately before first paint to avoid flash
+      try {
+        const raw = localStorage.getItem('stillpage_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const theme = parsed?.settings?.theme;
+          if (theme === 'light' || theme === 'paper' || theme === 'sage' || theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', theme);
+            const metaColors = { light: '#F8F8F7', paper: '#EFE8DA', sage: '#E5EBE6', dark: '#141517' };
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', metaColors[theme]);
+          }
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
